@@ -1,0 +1,28 @@
+{
+  "name": "Claude API course",
+  "image": "mcr.microsoft.com/devcontainers/python:3.14-trixie",
+
+  // Passes the variables in your local .env file into the container.
+  // The file must exist before the container is created.
+  "runArgs": ["--env-file", "${localWorkspaceFolder}/.env"],
+
+  // GitHub CLI, so you can push this work back to GitHub from inside the container.
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "postCreateCommand": "pip install --user -r requirements.txt",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        // A leading "-" leaves out extensions that the base image would add.
+        "-ms-python.autopep8",
+        "-dbaeumer.vscode-eslint",
+        "anthropic.claude-code"
+      ]
+    }
+  }
+}
