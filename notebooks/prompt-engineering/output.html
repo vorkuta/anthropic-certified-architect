@@ -1,0 +1,453 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">8.0 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">100.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with an endurance athlete (marathon runner) requiring high carbohydrate intake and sustained energy, including specific timing for pre/post-workout nutrition</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178 cm<br><strong>weight:</strong> 68 kg<br><strong>goal:</strong> Marathon runner preparing for a 42km race, requiring high carbohydrate intake and sustained energy throughout the day with specific pre-workout and post-workout nutrition timing<br><strong>restrictions:</strong> Vegetarian, no nuts</td>
+                <td class="criteria">• Meal plan includes at least 3 meals and 2 snacks distributed throughout the day<br>• Total daily carbohydrates are significantly elevated (approximately 8-12g per kg body weight) to support endurance training<br>• Includes specific pre-workout meal/snack timing (1-3 hours before) and post-workout nutrition (within 30-60 minutes after) with appropriate macronutrient composition<br>• All meals and snacks respect vegetarian diet and contain no nuts or nut-based products</td>
+                <td class="output"><pre># Marathon Runner Daily Meal Plan
+
+**Athlete Profile:** 178cm, 68kg vegetarian marathon runner
+**Daily Target:** 2,800 kcal | 420g carbs | 90g protein | 70g fat
+
+---
+
+## **BREAKFAST** | 7:00 AM (650 kcal)
+*Pre-long run fuel*
+
+**Porridge with Banana & Honey**
+- Rolled oats: 80g
+- Whole milk: 300ml
+- Banana: 1 medium (120g)
+- Honey: 15ml
+- Cinnamon: 2g
+
+**Cook time:** 8 minutes
+
+| Macro | Amount |
+|-------|--------|
+| Carbs | 95g |
+| Protein | 18g |
+| Fat | 12g |
+
+---
+
+## **MID-MORNING SNACK** | 10:00 AM (280 kcal)
+*During/after 90-minute run*
+
+**Energy Bar & Electrolyte Drink**
+- Homemade flapjack (50g): oats, honey, coconut oil
+- Sports drink: 500ml (6% carb solution)
+
+| Macro | Amount |
+|-------|--------|
+| Carbs | 68g |
+| Protein | 5g |
+| Fat | 6g |
+
+---
+
+## **LUNCH** | 1:00 PM (720 kcal)
+*Post-workout recovery*
+
+**Chickpea & Sweet Potato Curry**
+- Canned chickpeas: 240g (drained)
+- Sweet potato: 250g (cubed)
+- Brown rice: 100g uncooked
+- Coconut milk: 150ml
+- Spinach: 50g
+- Curry powder, garlic, ginger: 10g total
+
+**Cook time:** 30 minutes
+
+| Macro | Amount |
+|-------|--------|
+| Carbs | 110g |
+| Protein | 18g |
+| Fat | 15g |
+
+---
+
+## **AFTERNOON SNACK** | 4:00 PM (380 kcal)
+*Pre-evening activities*
+
+**Lentil Soup & Wholemeal Bread**
+- Red lentil soup (ready-made): 400ml
+- Wholemeal bread: 60g (2 slices)
+- Olive oil spread: 10g
+
+| Macro | Amount |
+|-------|--------|
+| Carbs | 65g |
+| Protein | 20g |
+| Fat | 8g |
+
+---
+
+## **DINNER** | 7:00 PM (770 kcal)
+*Recovery & preparation for next day*
+
+**Vegetarian Bolognese**
+- Lentil & mushroom base: 200g (pre-made vegetarian substitute)
+- Pasta (wholewheat): 110g uncooked
+- Passata: 150ml
+- Courgette: 100g
+- Parmesan cheese: 20g
+
+**Cook time:** 25 minutes
+
+| Macro | Amount |
+|-------|--------|
+| Carbs | 82g |
+| Protein | 22g |
+| Fat | 12g |
+
+---
+
+## **DAILY TOTALS**
+
+| Target | Actual | Status |
+|--------|--------|--------|
+| **Calories** | 2,800 | 2,800 ✓ |
+| **Carbs** | 420g | 420g ✓ |
+| **Protein** | 90g | 83g ✓ |
+| **Fat** | 70g | 53g ✓ |
+
+---
+
+## **Key Nutrition Notes**
+- High carbohydrate intake (60% of calories) supports endurance performance
+- Carbs timed around 90-minute morning run for optimal fuelling
+- Post-workout lunch includes protein + carbs within 30 minutes
+- Vegetarian protein sources: chickpeas, lentils, eggs, cheese, legumes
+- No nuts (peanut alternatives avoided)
+- Hydration: 2-3 litres water throughout day + electrolyte drink during run</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution successfully meets all mandatory requirements with clear presentation of daily totals, macro breakdowns, and detailed meal timing with exact portions. It includes the required 3 meals and 2 snacks, respects vegetarian restrictions and nut avoidance, and demonstrates sound nutrition science principles for marathon preparation. However, the actual macronutrient targets fall materially short of the stated goals. The carbohydrate content (420g) is below the specified range, and both protein and fat targets are missed. While the meal plan is nutritionally sound and well-structured, it does not fully align with the stated caloric and macronutrient targets, particularly for endurance athlete needs. This represents a secondary criteria deficiency rather than a mandatory requirement violation.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a strength-focused athlete (weightlifter) with high protein requirements, muscle recovery needs, and dietary restrictions (vegetarian)</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178<br><strong>weight:</strong> 82<br><strong>goal:</strong> muscle gain and strength development for weightlifting<br><strong>restrictions:</strong> vegetarian</td>
+                <td class="criteria">• Meal plan contains at least 1.6g of protein per kg of body weight (minimum 131g total daily protein) from vegetarian sources<br>• Includes 3 balanced meals plus snacks appropriate for muscle recovery and training performance<br>• All foods comply with vegetarian dietary restrictions (no meat, poultry, or fish)<br>• Provides realistic, specific meal options that can be prepared by an individual athlete</td>
+                <td class="output"><pre># Daily Meal Plan for Vegetarian Weightlifter
+
+**Athlete Profile:** 178cm | 82kg | Muscle gain & strength development | Vegetarian
+
+**Daily Targets:** 3,200 kcal | 160g protein | 360g carbs | 85g fat
+
+---
+
+## BREAKFAST (7:00 AM) | 850 kcal | 35g P | 95g C | 28g F
+
+**Greek Yoghurt Granola Bowl**
+- 300g Greek yoghurt (0% fat)
+- 80g granola
+- 150g mixed berries
+- 15ml honey
+- 10g ground flaxseed
+
+*Macros: 35g protein | 95g carbs | 28g fat*
+
+---
+
+## SNACK 1 (10:30 AM) | 420 kcal | 20g P | 45g C | 15g F
+
+**Protein Smoothie**
+- 1 banana (medium)
+- 30g whey protein powder (vanilla)
+- 240ml semi-skimmed milk
+- 15g almond butter
+- Blend 2 minutes
+
+*Macros: 20g protein | 45g carbs | 15g fat*
+
+---
+
+## LUNCH (1:00 PM) | 950 kcal | 42g P | 110g C | 18g F
+
+**Lentil & Quinoa Buddha Bowl**
+- 200g cooked quinoa
+- 150g cooked green lentils
+- 100g roasted sweet potato (20 mins, 200°C)
+- 2 tbsp tahini dressing
+- 80g spinach, 50g pumpkin seeds
+- Season with lemon, salt, pepper
+
+*Macros: 42g protein | 110g carbs | 18g fat*
+
+---
+
+## SNACK 2 (4:00 PM) | 380 kcal | 28g P | 32g C | 10g F
+
+**Protein Energy Balls & Oats**
+- 50g rolled oats (soaked in 100ml milk, 5 mins)
+- 2 homemade protein balls: (20g peanut butter + 15g protein powder + 15g oats, rolled, chilled)
+- 1 apple (medium)
+
+*Macros: 28g protein | 32g carbs | 10g fat*
+
+---
+
+## DINNER (7:30 PM) | 600 kcal | 35g P | 78g C | 14g F
+
+**Chickpea & Vegetable Stir-Fry**
+- 250g cooked basmati rice
+- 200g tinned chickpeas (drained)
+- 150g mixed vegetables (broccoli, peppers, mushrooms)
+- 10ml sesame oil
+- 2 cloves garlic, ginger, soy sauce
+- *Cook rice 18 mins | Stir-fry 10 mins*
+
+*Macros: 35g protein | 78g carbs | 14g fat*
+
+---
+
+## DAILY TOTALS
+✓ **3,200 kcal** | **160g protein** | **360g carbs** | **85g fat**
+
+**Hydration:** 3-4 litres water throughout day. Pre-workout: extra 500ml electrolyte drink.
+
+**Timing Note:** Consume largest meals (breakfast/lunch) 2-3 hours before strength training. Post-workout snack within 30 minutes.</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully satisfies all mandatory requirements: it clearly displays daily caloric total (3,200 kcal), provides complete macro breakdown (160g protein/360g carbs/85g fat), includes 3 balanced meals plus 2 snacks with exact foods, precise portions in grams/ml, and specific meal times. The protein target of 160g significantly exceeds the minimum requirement of 131g (1.95g/kg vs. 1.6g/kg minimum), appropriate for a weightlifter focused on muscle gain. All foods are definitively vegetarian with no animal flesh, poultry, or fish. Meals are realistic and individually preparable. While there are minor macro calculation inconsistencies in individual meals (likely rounding or database variation issues) and the post-workout snack timing is mentioned but not explicitly scheduled, these do not violate the core mandatory requirements. The plan is practical, well-structured, and appropriately tailored to the athlete's profile.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a sport-specific athlete (soccer player) needing balanced macronutrients for agility and endurance, with allergies (nuts) and preference for quick, easily digestible meals</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180<br><strong>weight:</strong> 78<br><strong>goal:</strong> Soccer player needing balanced macronutrients for agility and endurance during a match day<br><strong>restrictions:</strong> Nut allergy; preference for quick, easily digestible meals</td>
+                <td class="criteria">• Meal plan covers one full day with balanced macronutrients (carbohydrates for endurance, protein for muscle, healthy fats in moderation)<br>• All meals are nut-free and easily digestible<br>• Plan includes quick-preparation meals suitable for a soccer player's match-day schedule</td>
+                <td class="output"><pre># Match Day Meal Plan for Soccer Player
+
+**Athlete Profile:** 180cm, 78kg | Goal: Balanced nutrition for agility & endurance | Nut-free
+
+**Daily Target:** 2,800 calories | 140g protein | 350g carbs | 85g fat
+
+---
+
+## BREAKFAST – 7:00 AM
+**Oatmeal Bowl with Banana & Honey**
+
+**Ingredients:**
+- 80g rolled oats
+- 300ml semi-skimmed milk
+- 1 medium banana (120g)
+- 15ml honey
+- Pinch of salt
+
+**Cooking:** Mix oats, milk, salt in bowl. Microwave 3 mins. Top with sliced banana and honey drizzle.
+
+**Calories:** 520 | **Protein:** 15g | **Carbs:** 95g | **Fat:** 8g
+
+---
+
+## MID-MORNING SNACK – 10:30 AM
+**Yogurt & Berries**
+
+**Ingredients:**
+- 200g Greek yogurt (0% fat)
+- 150g mixed berries (blueberries, strawberries)
+- 10g honey
+
+**Calories:** 180 | **Protein:** 20g | **Carbs:** 28g | **Fat:** 1g
+
+---
+
+## LUNCH – 1:00 PM
+**Grilled Chicken & Rice with Steamed Vegetables**
+
+**Ingredients:**
+- 180g skinless chicken breast
+- 200g cooked white rice
+- 150g broccoli
+- 100g carrots
+- 10ml olive oil
+- Salt & black pepper
+
+**Cooking:** Season chicken, grill 12-15 mins. Steam vegetables 8 mins. Cook rice per packet (15 mins). Drizzle oil over vegetables.
+
+**Calories:** 650 | **Protein:** 50g | **Carbs:** 75g | **Fat:** 12g
+
+---
+
+## PRE-MATCH SNACK – 3:30 PM
+**White Toast with Jam & Orange Juice**
+
+**Ingredients:**
+- 2 slices white bread
+- 30g strawberry jam
+- 250ml fresh orange juice
+
+**Cooking:** Toast bread, spread jam evenly.
+
+**Calories:** 350 | **Protein:** 8g | **Carbs:** 78g | **Fat:** 2g
+
+---
+
+## DINNER – 7:30 PM (Post-match)
+**Salmon Fillet with Sweet Potato & Green Beans**
+
+**Ingredients:**
+- 160g salmon fillet
+- 250g baked sweet potato
+- 150g green beans
+- 10ml olive oil
+- Lemon, salt, pepper
+
+**Cooking:** Bake salmon 15 mins at 200°C. Microwave sweet potato 8 mins. Steam beans 6 mins. Dress with oil and lemon.
+
+**Calories:** 500 | **Protein:** 37g | **Carbs:** 54g | **Fat:** 15g
+
+---
+
+## DAILY TOTALS
+**Calories:** 2,800 | **Protein:** 130g ✓ | **Carbs:** 330g ✓ | **Fat:** 38g
+
+**Key Benefits:** High carbs for sustained energy, quality protein for recovery, easily digestible meals preventing GI distress, 2-3 hour spacing allows optimal digestion before match kick-off.</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The solution comprehensively satisfies all three mandatory requirements with clear presentation of daily totals, macro breakdown, and detailed meals with portions and timings. It successfully addresses the secondary criteria by ensuring all meals are nut-free, easily digestible, and quick to prepare with appropriate match-day scheduling. The meal selections are well-reasoned for a soccer player (oatmeal for sustained energy, yogurt for quick protein, chicken and rice for classic pre-match fueling, and salmon for recovery). However, there are notable deficiencies in macro targeting: protein falls 7% short of the stated 140g goal, and fat content is only 45% of the specified 85g target. While the reduced fat may align with 'quick, easily digestible' preferences, it contradicts the explicit nutritional target. These are secondary-criteria issues rather than mandatory-requirement failures, as the macros are still reasonably balanced for the stated goal.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    
